@@ -11,6 +11,12 @@ main = "src/index.ts"
 compatibility_date = "2026-10-26"
 workers_dev = false
 
+# `pnpm dev` only: this repository's local ports (ports.json, docs/local-ports.md).
+[dev]
+ip = "127.0.0.1"
+port = 20800
+inspector_port = 20821
+
 [observability]
 enabled = true
 
@@ -24,11 +30,12 @@ simple = { limit = 5, period = 60 }
 ENVIRONMENT = "local"
 VERSION = "local"
 # Site (repository in tl-cloud-infrastructure catalog/products.yaml) → the
-# origins its forms are posted from.
+# origins its forms are posted from. Locally: each site's own ports
+# (docs/local-ports.md).
 SITES = '''
 {
-  "astragroup-website-fasadanakljuc": ["http://localhost:4321"],
-  "astragroup-website-strehanakljuc": ["http://localhost:4322"]
+  "astragroup-website-fasadanakljuc": ["http://localhost:21600", "http://localhost:21606", "http://localhost:21608"],
+  "astragroup-website-strehanakljuc": ["http://localhost:21700", "http://localhost:21706", "http://localhost:21708"]
 }
 '''
 MAIL_ACCOUNTS = '''

@@ -23,15 +23,15 @@ Node 22 and pnpm (Corepack):
 corepack enable
 pnpm install
 cp .dev.vars.example .dev.vars   # Turnstile test secrets, test recipients
-pnpm dev                          # http://localhost:8787; mail is printed, not sent
+pnpm dev                          # http://localhost:20800; mail is printed, not sent
 pnpm test                         # lint, types, tests in workerd, config check
 ```
 
 Try it with a post as the site would send it:
 
 ```sh
-curl -i -X POST localhost:8787/f/fasadanakljuc-povprasevanje \
-  -H "Origin: http://localhost:4321" \
+curl -i -X POST localhost:20800/f/fasadanakljuc-povprasevanje \
+  -H "Origin: http://localhost:21606" \
   -d "primer=prenova&vrsta_hise=vrstna&starost_hise=ne-vem&obcina=Maribor&vrsta_del=izolacija&rok=letos&subvencija=ne&ime=Test&eposta=test@example.com&soglasje=da&cf-turnstile-response=x"
 ```
 
@@ -45,6 +45,7 @@ curl -i -X POST localhost:8787/f/fasadanakljuc-povprasevanje \
 | [mail-providers.md](docs/mail-providers.md) | The provider contract, Resend, adding a provider |
 | [logging.md](docs/logging.md) | The events, Workers Logs and Log Analytics |
 | [deployment.md](docs/deployment.md) | Environments and the deploy workflows |
+| [local-ports.md](docs/local-ports.md) | The ports `pnpm dev` opens and the origins of the local sites |
 
 ## Licence
 

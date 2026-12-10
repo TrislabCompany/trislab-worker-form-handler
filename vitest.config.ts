@@ -1,6 +1,7 @@
 // The tests run inside workerd, the Workers runtime (@cloudflare/vitest-plugin).
 // Project "unit" uses the local setup of wrangler.toml; the "config-*" projects
-// load each deployed environment and run its static config check.
+// load each deployed environment and run its static config check. Project
+// "ports" runs in Node and checks the local ports (docs/local-ports.md).
 import { cloudflareTest } from "@cloudflare/vitest-plugin";
 import { defineConfig } from "vitest/config";
 
@@ -17,6 +18,7 @@ export default defineConfig({
         plugins: [cloudflareTest({ wrangler: { configPath: "./wrangler.toml", environment } })],
         test: { name: `config-${environment}`, include: ["test/config-env.test.ts"] },
       })),
+      { test: { name: "ports", include: ["test/ports.test.mjs"], environment: "node" } },
     ],
   },
 });

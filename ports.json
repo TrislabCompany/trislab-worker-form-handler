@@ -1,0 +1,7 @@
+{
+  "block": 8,
+  "ports": {
+    "app": 20800,
+    "inspector": 20821
+  }
+}

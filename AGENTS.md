@@ -26,6 +26,7 @@ This file is the guide for every AI coding tool (Claude Code, Cursor, Codex, …
 - **Never log personal data.** No field values, names, e-mail addresses, phone numbers, IP addresses or Turnstile tokens in logs, errors, tests' snapshots or PRs. Log through `src/log.ts` only; ESLint refuses `console` elsewhere. The test "logs no field values" must keep passing.
 - **The repository is public.** Recipients, keys and secrets are never in git: they are Worker secrets from the GitHub Environments ([docs/configuration.md](docs/configuration.md)). No client contracts, prices or internal addresses either.
 - **Dependencies stay pinned and current.** Renovate proposes updates weekly. Add a package only with a reason in the PR, pin it exactly, and never take a release younger than 3 days. Outbound calls use the platform `fetch`, not vendor SDKs.
+- **Local ports are fixed** ([docs/local-ports.md](docs/local-ports.md)). A pull request that adds or changes a port updates `ports.json`, the configuration and `docs/local-ports.md`.
 - **Every change is a PR** to `main`, merged after `ci / ci` passes and a code owner approves.
 - **Deploy only with the workflows,** never `wrangler deploy` or `wrangler secret` from a laptop or through the Cloudflare dashboard ([docs/deployment.md](docs/deployment.md)).
 - **Hostnames, routes, DNS, the deploy token and the Turnstile widgets** belong to `tl-cloud-infrastructure`, not to this repository.
