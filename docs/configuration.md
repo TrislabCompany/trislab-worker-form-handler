@@ -28,6 +28,6 @@ The static part runs in CI for every environment of `wrangler.toml` (`test/confi
 
 ## Local
 
-`.dev.vars` (copied from `.dev.vars.example`, never committed) holds Turnstile's test secrets and test recipients. The local mail account is `log-only`.
+`.dev.vars` (copied from `.dev.vars.example`, never committed) holds Turnstile's test secrets and test recipients. The local mail account is `log-only`. The local ports and the origins of the local sites are in [local-ports.md](local-ports.md).
 
 Changing recipients needs no release: `gh secret set RECIPIENTS --env production`, then re-run the deploy.

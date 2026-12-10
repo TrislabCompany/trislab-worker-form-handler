@@ -43,7 +43,7 @@ describe("the config check", () => {
     const { issues } = loadConfig(env, forms, "runtime");
     expect(issues).toContain('MAIL_ACCOUNTS.trislab: provider "log-only" is not allowed in production');
     expect(issues).toContain("TURNSTILE_SECRET_ASTRAGROUP_WEBSITE_FASADANAKLJUC is a Turnstile test secret");
-    expect(issues).toContain('SITES.astragroup-website-fasadanakljuc: "http://localhost:4321" must use https');
+    expect(issues).toContain('SITES.astragroup-website-fasadanakljuc: "http://localhost:21606" must use https');
   });
 
   it("refuses a recipient that is not an address", () => {

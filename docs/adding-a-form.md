@@ -2,7 +2,7 @@
 
 1. **Infra PR** (`tl-cloud-infrastructure`): `turnstile: true` on the site's environments in `catalog/products.yaml`. The widget is created, its secret goes to this repository's Environments as `TURNSTILE_SECRET_<SITE>`, and its site key goes to the site.
 2. **This repository, one PR:**
-   - the site and its origins in `SITES` of every environment in `wrangler.toml` (local: its `astro dev` port);
+   - the site and its origins in `SITES` of every environment in `wrangler.toml` (local: positions 00, 06 and 08 of the site's port block, [local-ports.md](local-ports.md), which also gets the site, as does `test/ports.test.mjs`);
    - the form in `src/forms.ts`: ID `<site-slug>-<form>`, the site, the Turnstile action the page uses, the sender (a domain in the account's `fromDomains`), the subject, every field with its rule and label, `oneOf`, `replyToField`, the two pages, the actions;
    - the local test secret in `.dev.vars.example`;
    - a test of a valid post and of a rejected one.
